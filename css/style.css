@@ -134,6 +134,8 @@ main { padding: var(--top) var(--m) 140px; }
 .guillem main { padding-top: var(--m); }   /* arriba, a la misma distancia del borde que por los lados */
 .guillem h1 { font-weight: 700; margin-bottom: 1.2em; }
 .cv li + li { margin-top: .5em; }
+/* al acabar el CV, abajo a la izquierda: se abre en otra pestaña, pero si se llega de fuera, la vuelta a casa */
+.volver { display: inline-block; margin-top: 3em; color: var(--gris); }
 
 /* about */
 .etiqueta { color: var(--gris); margin: 3em 0 .6em; }

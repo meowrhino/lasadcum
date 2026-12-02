@@ -354,7 +354,7 @@ ${nl ? `<li><span class="y">newsletter</span><span class="t"><form action="${esc
   const guillemPag = () => pagina({
     l: DEF, path: 'about/guillem/', title: `Guillem Jiménez · ${site.title}`, current: 'about', cls: 'guillem', unIdioma: true, sinMenu: true,
     desc: guillem.title,
-    body: `<div class="bio">\n<h1>${esc(guillem.title)}</h1>\n<ul class="cv">\n${guillem.items.map(x => `<li>${esc(x)}</li>`).join('\n')}\n</ul>\n</div>`,
+    body: `<div class="bio">\n<h1>${esc(guillem.title)}</h1>\n<ul class="cv">\n${guillem.items.map(x => `<li>${esc(x)}</li>`).join('\n')}\n</ul>\n</div>\n<a class="volver" href="${url(DEF)}">volver</a>`,
   });
 
   // blog: uno solo, sin idiomas (el Worker rellena <ol class="posts">; worker/index.mjs)
