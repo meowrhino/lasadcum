@@ -2,6 +2,11 @@
   "$schema": "../../schema/project.json",
   "title": "OLIVER",
   "year": 2024,
+   "kind": {
+    "ca": "Peça de dansa site-specific / Guillem Jiménez - laSADCUM",
+    "es": "Pieza de danza site-specific / Guillem Jiménez - laSADCUM",
+    "en": "Dance piece dancesite-specific / Guillem Jiménez - laSADCUM"
+  },
   "text": {
     "ca": [
       "OLIVER és un personatge “sadcumat” que planteja, a través de la sàtira, diverses reflexions al voltant del capitalisme, la digitalització, l’il·lusionisme i el tecnofeudalisme. OLIVER funciona com una finestra ‘world-glimpsing’ al món poeticoficcional de laSADCUM.",
