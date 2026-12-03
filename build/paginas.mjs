@@ -299,14 +299,16 @@ ${(p.photos || []).map(fotoTag).join('\n')}
   function aboutTexto(l) {
     const nombres = proyectos.filter(p => !padreDe[p.slug]).flatMap(p => LANGS.map(x => [titulo(p, x), p.slug]))
       .sort((a, b) => b[0].length - a[0].length);
+    const hechos = new Set(); // cada enlace, solo la primera vez que sale en la página
     return (about[l]?.length ? about[l] : about[DEF]).map(par => {
       let h = esc(par);
-      const hechos = new Set();
       for (const [name, s] of nombres) {
         if (hechos.has(s) || !name) continue;
         const re = new RegExp(`(?<![\\wÀ-ÿ>])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\s*\\(\\d{4}\\))?`);
         if (re.test(h)) { h = h.replace(re, m => `<a href="${url(l, `trabajos/${s}/`)}">${m}</a>`); hechos.add(s); }
       }
+      if (hechos.has('guillem') || !h.includes('Guillem Jiménez')) return `<p>${h}</p>`;
+      hechos.add('guillem');
       return `<p>${h.replace(/Guillem Jiménez/, `<a href="${url(l, 'about/guillem/')}" target="_blank" rel="noopener">Guillem Jiménez</a>`)}</p>`;
     }).join('\n');
   }
