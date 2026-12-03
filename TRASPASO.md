@@ -31,12 +31,13 @@ y que nos den acceso a su Cloudflare (paso 5).
 - [x] Desde esta carpeta:
       ```bash
       rm -rf /tmp/lasadcum && mkdir /tmp/lasadcum && git archive HEAD | tar -x -C /tmp/lasadcum
-      cd /tmp/lasadcum && rm -r CLAUDE.md TRASPASO.md manus
+      cd /tmp/lasadcum && rm -r CLAUDE.md TRASPASO.md manus .claude
       git init -b main && git add -A && git commit -m "La web de laSADCUM"
       git push https://github.com/<su-usuario>/lasadcum.git main
       ```
       (si pide permiso, que nos añada antes como colaboradores, paso 5). Nada de `push --mirror`.
-- [x] En su copia no van `CLAUDE.md`, `TRASPASO.md` ni `manus/` (son nuestros). `GUIA.md` y
+- [x] En su copia no van `CLAUDE.md`, `TRASPASO.md`, `manus/` ni `.claude/` (son nuestros; `.claude/` se
+      quitó el 2026-12-03, antes de que clonaran). `GUIA.md` y
       `README.md` sí.
 
 ## 2. Workers Builds, en su Cloudflare
