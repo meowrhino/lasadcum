@@ -7,7 +7,7 @@ tamaño, listas de fecha + enlace y la marca partida en colores (billwurtz.com).
 **Lo que edita laSADCUM: [GUIA.md](GUIA.md).**
 
 - `data/`: `site.json` (treballs en dos listas, con las partes que van dentro de otro proyecto;
-  el menú, las redes, la newsletter), `about.json`, `agenda.json`, `guillem.json` (su CV, en
+  el menú, las redes, la newsletter), `about.json`, `agenda.json`, `guillem.json` (su bio y su CV, en
   `about/guillem/`) y `blog-ejemplo.json` (los posts que se ven donde no hay Worker: la vista
   previa y la copia de github.io).
 - `projects/<carpeta>/project.json` + `img/1.webp…`; `schema/`, un esquema por fichero (`blog.json`

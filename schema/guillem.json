@@ -1,11 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "data/guillem.json: el CV de Guillem Jiménez (about/guillem/)",
-  "description": "data/guillem.json: el CV de Guillem Jiménez (about/guillem/). Lo lee VS Code (por el \"$schema\" de arriba del JSON) para explicar cada campo y subrayar lo que está mal; el build valida con este mismo fichero.",
+  "title": "data/guillem.json: la bio y el CV de Guillem Jiménez (about/guillem/)",
+  "description": "data/guillem.json: la bio y el CV de Guillem Jiménez (about/guillem/). Lo lee VS Code (por el \"$schema\" de arriba del JSON) para explicar cada campo y subrayar lo que está mal; el build valida con este mismo fichero.",
   "type": "object",
   "required": [
     "title",
-    "items"
+    "title_bio",
+    "bio",
+    "title_cv",
+    "cv"
   ],
   "additionalProperties": false,
   "properties": {
@@ -20,12 +23,27 @@
       "type": "string",
       "description": "El título de arriba: \"Guillem Jiménez (Barcelona, 1999)\"."
     },
-    "items": {
+    "title_bio": {
+      "type": "string",
+      "description": "El título de la bio, en gris: \"bio\"."
+    },
+    "bio": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "description": "Una línea por cosa, en el orden en que salen."
+      "description": "La bio, en párrafos: cada uno entre comillas y separados por comas."
+    },
+    "title_cv": {
+      "type": "string",
+      "description": "El título del CV, en gris, debajo de la bio: \"cv\"."
+    },
+    "cv": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "El CV: una línea por cosa, en el orden en que salen."
     }
   },
   "$defs": {

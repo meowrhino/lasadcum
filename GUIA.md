@@ -42,7 +42,7 @@ data/
   site.json          ← lo general: las listas de treballs, el menú, Instagram, Vimeo, la newsletter
   about.json         ← el texto del about, en ca, es y en
   agenda.json        ← el calendario: una fecha, un bloque
-  guillem.json       ← el CV de Guillem (about → Guillem Jiménez)
+  guillem.json       ← la bio y el CV de Guillem (about → Guillem Jiménez)
 projects/
   navaja/
     project.json     ← el texto, los créditos, los vídeos…
@@ -173,7 +173,8 @@ los campos. El orden da igual: la web ordena por fecha y pasa sola al gris lo qu
 ## 6. El about, Guillem y lo general
 
 - **El about**: `data/about.json`, un párrafo por línea en cada idioma.
-- **El CV de Guillem**: `data/guillem.json`, una línea por cosa, en el orden en que salen.
+- **La bio y el CV de Guillem**: `data/guillem.json`. `bio`, en párrafos; `cv`, una línea por cosa, en el
+  orden en que salen. `title_bio` y `title_cv` son los títulos en gris de cada parte.
 - **La foto del about**: una al azar de las del blog, distinta en cada visita; no hay que tocar nada.
 - **Instagram, Vimeo, la newsletter, el correo**: `data/site.json`. El correo, `"email"`: sale el
   primero en contacte (con `null`, no sale).

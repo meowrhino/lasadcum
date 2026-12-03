@@ -1,7 +1,13 @@
 {
   "$schema": "../schema/guillem.json",
   "title": "Guillem Jiménez (Barcelona, 1999)",
-  "items": [
+  "title_bio": "bio",
+  "bio": [
+    "Guillem Jiménez és un coreògraf i ballarí barceloní, graduat en Coreografia al Conservatori Superior de Dansa de l’Institut del Teatre, que treballa en l’àmbit artístic contemporani a partir del prisma de la dansa. El 2019 va fundar la seva companyia de dansa, laSADCUM, amb la qual desenvolupa gran part de la seva pràctica coreogràfica, amb peces com THE LESSON (2020), ACLUCALLS (2022), NAVAJA (2024) o EVERAFTER (2026).",
+    "Ha rebut diversos premis, entre els quals destaquen el Premio Ojo Crítico de dansa 2026 i el Premi DansaCat al millor espectacle per NAVAJA. Els seus treballs s’han pogut veure en espais com, DeSingel, Teatro Replika, La Raffinerie, CCCB, Tanečno, Teatros del Canal, Mercat de les Flors, Festival Grec, Dansa Valencia, entre altres, treballant tant a escala local com internacional. També ha col·laborat amb artistes com Luqui Lagomarsino, ¥€$Si PERSE, Benjamin Abel, Michele Rizzo, Jeremy Need, Amaranta Velarde o Meritxell de Soto. L’any 2025 va crear el cicle de dansa RADIAL al CCCB, del qual és el comissari i Guillem Jiménez / laSADCUM és Artista Associat del Mercat de les Flors durant el període 2026–2029."
+  ],
+  "title_cv": "cv",
+  "cv": [
     "Artista asociado del Mercat de les Flors (2026/2029)",
     "Dramaturgia musical de «À Gogo», de WAN (2026), estrenada en el Mercat de les Flors (Barcelona).",
     "Director, coreógrafo e intérprete de «EVERAFTER», de laSADCUM (2026), estrenada en la Sala Moragues x Festival Grec (Barcelona)",

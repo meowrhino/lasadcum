@@ -353,8 +353,10 @@ ${nl ? `<li><span class="y">newsletter</span><span class="t"><form action="${esc
   // pestaña en el ordenador y en la misma en el móvil (js/main.js): sin marca ni menú, solo el CV
   const guillemPag = () => pagina({
     l: DEF, path: 'about/guillem/', title: `Guillem Jiménez · ${site.title}`, current: 'about', cls: 'guillem', unIdioma: true, sinMenu: true,
-    desc: guillem.title,
-    body: `<div class="bio">\n<h1>${esc(guillem.title)}</h1>\n<ul class="cv">\n${guillem.items.map(x => `<li>${esc(x)}</li>`).join('\n')}\n</ul>\n</div>\n<a class="volver" href="${url(DEF)}">volver</a>`,
+    desc: guillem.bio[0] || guillem.title,
+    body: `<div class="bio">\n<h1>${esc(guillem.title)}</h1>
+<h2 class="etiqueta">${esc(guillem.title_bio)}</h2>\n${guillem.bio.map(x => `<p>${esc(x)}</p>`).join('\n')}
+<h2 class="etiqueta">${esc(guillem.title_cv)}</h2>\n<ul class="cv">\n${guillem.cv.map(x => `<li>${esc(x)}</li>`).join('\n')}\n</ul>\n</div>\n<a class="volver" href="${url(DEF)}">volver</a>`,
   });
 
   // blog: uno solo, sin idiomas (el Worker rellena <ol class="posts">; worker/index.mjs)
