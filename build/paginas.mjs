@@ -195,8 +195,8 @@ window.revelada = 'onpagereveal' in window ? new Promise((done) => addEventListe
 }</script>`;
 
   /** Una página entera. `path` es la ruta sin idioma; `unIdioma`, las que solo
-      hay en el idioma de la web (blog, admin, Guillem): sin hreflang ni idiomas.
-      `sinMenu`: sin la marca ni el menú (Guillem). */
+      hay en el idioma de la web (blog, admin): sin hreflang ni idiomas.
+      `sinMenu`: sin la marca, el menú ni los idiomas (Guillem), pero con hreflang. */
   function pagina({ l, path, title, desc, body, cls = '', current = '', unIdioma = false, sinMenu = false, image = OG, indexar = INDEXAR, canonical = true }) {
     const nav = ['about', 'calendario', 'trabajos', 'contacto', 'blog'].map(k => {
       const label = k === 'trabajos' && current.startsWith('trabajos - ') ? t(M.trabajos, l) + current.slice(8) : t(M[k], l);
@@ -237,7 +237,7 @@ ${sinMenu ? '' : `<nav class="menu">${nav}</nav>`}
 <main>
 ${body}
 </main>
-${unIdioma ? '' : `<nav class="idioma">${idiomas}</nav>`}
+${unIdioma || sinMenu ? '' : `<nav class="idioma">${idiomas}</nav>`}
 <script src="${src('js/main.js')}" defer></script>
 </body>
 </html>
@@ -307,7 +307,7 @@ ${(p.photos || []).map(fotoTag).join('\n')}
         const re = new RegExp(`(?<![\\wÀ-ÿ>])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\s*\\(\\d{4}\\))?`);
         if (re.test(h)) { h = h.replace(re, m => `<a href="${url(l, `trabajos/${s}/`)}">${m}</a>`); hechos.add(s); }
       }
-      return `<p>${h.replace(/Guillem Jiménez/, `<a href="${url(DEF, 'about/guillem/')}" target="_blank" rel="noopener">Guillem Jiménez</a>`)}</p>`;
+      return `<p>${h.replace(/Guillem Jiménez/, `<a href="${url(l, 'about/guillem/')}" target="_blank" rel="noopener">Guillem Jiménez</a>`)}</p>`;
     }).join('\n');
   }
   const aboutPag = l => pagina({
@@ -349,15 +349,19 @@ ${nl ? `<li><span class="y">newsletter</span><span class="t"><form action="${esc
     });
   }
 
-  // Guillem Jiménez: su CV, tal cual lo pasan, en un solo idioma. Desde el about se abre en otra
-  // pestaña en el ordenador y en la misma en el móvil (js/main.js): sin marca ni menú, solo el CV
-  const guillemPag = () => pagina({
-    l: DEF, path: 'about/guillem/', title: `Guillem Jiménez · ${site.title}`, current: 'about', cls: 'guillem', unIdioma: true, sinMenu: true,
-    desc: guillem.bio[0] || guillem.title,
-    body: `<div class="bio">\n<h1>${esc(guillem.title)}</h1>
-<h2 class="etiqueta">${esc(guillem.title_bio)}</h2>\n${guillem.bio.map(x => `<p>${esc(x)}</p>`).join('\n')}
-<h2 class="etiqueta">${esc(guillem.title_cv)}</h2>\n<ul class="cv">\n${guillem.cv.map(x => `<li>${esc(x)}</li>`).join('\n')}\n</ul>\n</div>\n<a class="volver" href="${url(DEF)}">volver</a>`,
-  });
+  // Guillem Jiménez: su bio y su CV, uno por idioma. Desde el about se abre en otra pestaña en el
+  // ordenador y en la misma en el móvil (js/main.js): sin marca, menú ni idiomas, solo la bio y el CV
+  const volver = { ca: 'tornar', es: 'volver', en: 'back' };
+  const guillemPag = l => {
+    const bio = t(guillem.bio, l) || [];
+    return pagina({
+      l, path: 'about/guillem/', title: `Guillem Jiménez · ${site.title}`, current: 'about', cls: 'guillem', sinMenu: true,
+      desc: bio[0] || guillem.title,
+      body: `<div class="bio">\n<h1>${esc(t(guillem.title, l))}</h1>
+<h2 class="etiqueta">${esc(t(guillem.title_bio, l))}</h2>\n${bio.map(x => `<p>${esc(x)}</p>`).join('\n')}
+<h2 class="etiqueta">${esc(t(guillem.title_cv, l))}</h2>\n<ul class="cv">\n${(t(guillem.cv, l) || []).map(x => `<li>${esc(x)}</li>`).join('\n')}\n</ul>\n</div>\n<a class="volver" href="${url(l)}">${volver[l] || volver.ca}</a>`,
+    });
+  };
 
   // blog: uno solo, sin idiomas (el Worker rellena <ol class="posts">; worker/index.mjs)
   const blogPag = () => pagina({
@@ -409,10 +413,10 @@ ${nl ? `<li><span class="y">newsletter</span><span class="t"><form action="${esc
         r.push({ ruta: ruta(l, `trabajos/${p.slug}/`), oculto: !e.visible, pintar: () => proyecto(p, l) });
       }
       r.push({ ruta: ruta(l, 'about/'), pintar: () => aboutPag(l) });
+      r.push({ ruta: ruta(l, 'about/guillem/'), pintar: () => guillemPag(l) });
       r.push({ ruta: ruta(l, 'calendario/'), pintar: () => calendario(l) });
       r.push({ ruta: ruta(l, 'contacto/'), pintar: () => contacto(l) });
     }
-    r.push({ ruta: ruta(DEF, 'about/guillem/'), pintar: guillemPag });
     r.push({ ruta: ruta(DEF, 'blog/'), pintar: blogPag });
     r.push({ ruta: ruta(DEF, 'admin/'), oculto: true, pintar: adminPag });
     r.push({ ruta: ruta(DEF, 'login/'), oculto: true, pintar: loginPag });

@@ -20,30 +20,24 @@
       "description": "Una nota para quien edita. No sale en la web."
     },
     "title": {
-      "type": "string",
-      "description": "El título de arriba: \"Guillem Jiménez (Barcelona, 1999)\"."
+      "$ref": "#/$defs/texto",
+      "description": "El título de arriba: \"Guillem Jiménez (Barcelona, 1999)\". Igual en todos los idiomas, o { \"ca\": \"…\", \"es\": \"…\", \"en\": \"…\" }."
     },
     "title_bio": {
-      "type": "string",
-      "description": "El título de la bio, en gris: \"bio\"."
+      "$ref": "#/$defs/texto",
+      "description": "El título de la bio, en gris: \"bio\". Igual en todos los idiomas, o uno por idioma."
     },
     "bio": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "La bio, en párrafos: cada uno entre comillas y separados por comas."
+      "$ref": "#/$defs/parrafos",
+      "description": "La bio, en párrafos y por idioma: { \"ca\": [\"…\", \"…\"], \"es\": [...], \"en\": [...] }. Si falta un idioma, sale en catalán."
     },
     "title_cv": {
-      "type": "string",
-      "description": "El título del CV, en gris, debajo de la bio: \"cv\"."
+      "$ref": "#/$defs/texto",
+      "description": "El título del CV, en gris, debajo de la bio: \"cv\". Igual en todos los idiomas, o uno por idioma."
     },
     "cv": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "El CV: una línea por cosa, en el orden en que salen."
+      "$ref": "#/$defs/parrafos",
+      "description": "El CV por idioma, una línea por cosa, en el orden en que salen: { \"ca\": [\"…\"], \"es\": [...], \"en\": [...] }. Los nombres de las piezas, entre «», igual en los tres."
     }
   },
   "$defs": {

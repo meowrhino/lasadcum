@@ -173,8 +173,10 @@ los campos. El orden da igual: la web ordena por fecha y pasa sola al gris lo qu
 ## 6. El about, Guillem y lo general
 
 - **El about**: `data/about.json`, un párrafo por línea en cada idioma.
-- **La bio y el CV de Guillem**: `data/guillem.json`. `bio`, en párrafos; `cv`, una línea por cosa, en el
-  orden en que salen. `title_bio` y `title_cv` son los títulos en gris de cada parte.
+- **La bio y el CV de Guillem**: `data/guillem.json`, en los tres idiomas como el about. `bio`, en
+  párrafos; `cv`, una línea por cosa, en el orden en que salen (los nombres de las piezas, entre «»,
+  iguales en los tres). `title_bio` y `title_cv` son los títulos en gris de cada parte. Hay una
+  página por idioma: `lasadcum.com/about/guillem/`, `/es/about/guillem/` y `/en/about/guillem/`.
 - **La foto del about**: una al azar de las del blog, distinta en cada visita; no hay que tocar nada.
 - **Instagram, Vimeo, la newsletter, el correo**: `data/site.json`. El correo, `"email"`: sale el
   primero en contacte (con `null`, no sale).
