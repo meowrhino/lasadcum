@@ -95,8 +95,8 @@
     },
     "cover": {
       "type": "string",
-      "pattern": "^[0-9]+$",
-      "description": "La foto para compartir (en WhatsApp, Instagram…), por su número: \"1\" es img/1.webp."
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "La foto de la lista de treballs (al pasar el ratón) y para compartir (WhatsApp, Instagram…), sin .webp: por su número (\"5\" es img/5.webp) o, si no es de la galería, por su nombre (\"CURSOR\" es img/CURSOR.webp)."
     },
     "photos": {
       "type": "array",

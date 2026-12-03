@@ -453,7 +453,8 @@ ${nl ? `<li><span class="y">newsletter</span><span class="t"><form action="${esc
         if (!existe(f)) aviso(quien, `"${n}": no hay ningún ${n}.webp en projects/${p.slug}/img/`, true);
         else if ((peso(f) || 0) > 1048576) aviso(quien, `${f} pesa ${(peso(f) / 1048576).toFixed(1)} MB: pásala por imgToWeb (85 %)`);
       }
-      if (p.cover && !(p.photos || []).includes(p.cover)) aviso(quien, `la portada ("cover": "${p.cover}") no está en "photos"`);
+      // una portada con nombre ("CURSOR") es a propósito fuera de la galería; con número, seguramente se ha olvidado
+      if (/^\d+$/.test(p.cover || '') && !(p.photos || []).includes(p.cover)) aviso(quien, `la portada ("cover": "${p.cover}") no está en "photos"`);
       for (const v of p.videos || []) if (!/vimeo\.com|youtu\.?be/.test(v.url)) aviso(quien, `${v.url}: solo se incrustan vídeos de YouTube y Vimeo; este sale como enlace`);
     }
     for (const e of agenda) if (e.date < '2000' || isNaN(Date.parse(e.date))) aviso('data/agenda.json', `"${e.date}" no es una fecha AAAA-MM-DD`, true);

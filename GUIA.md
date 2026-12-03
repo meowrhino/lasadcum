@@ -137,7 +137,7 @@ página pero **no salir en la lista** (para mandarlo a alguien): `{ "project": "
 | `videos` | *(opcional)* YouTube (también los shorts, que salen en vertical) o Vimeo. Sin `title` dice «veure el tràiler» | `[{ "url": "https://youtu.be/…", "title": "Trailer" }]` |
 | `full_note` | *(opcional)* `false` quita «Per veure la peça completa…» de debajo de los vídeos, si no hay vídeo completo | `false` |
 | `photo_credit` | *(opcional)* quién ha hecho las fotos | `"Fotos: Alan Gomis"` |
-| `cover` | la foto que sale al compartir el enlace (WhatsApp, Instagram…), por su número | `"1"` |
+| `cover` | la foto que sale al pasar el ratón por la lista de treballs y al compartir el enlace (WhatsApp, Instagram…). Por su número si es de las de la galería; si no, metedla en `img/` con un nombre (sin espacios ni acentos) y poned ese nombre, sin `.webp`: no sale en la página del trabajo | `"1"`, `"CURSOR"` |
 | `photos` | las fotos, en el orden en que salen | `["1", "2", "3"]` |
 | `description` | *(opcional)* lo que sale en Google y al compartir; si no está, el primer párrafo | `{ "ca": "…", … }` |
 
