@@ -2,6 +2,11 @@
   "$schema": "../../schema/project.json",
   "title": "CLICK TAROLA",
   "year": 2026,
+    "kind": {
+    "ca": "Dansa instalativa / laSADCUM",
+    "es": "Danza instalativa / laSADCUM",
+    "en": "Instalative dance / laSADCUM"
+  },
   "text": {
     "ca": [
       "Click Tarola és una obra de dansa instal·lativa de laSADCUM encarregada per a l’exposició Boom Crash Candy Crush, que explora l’encorporació de la militarització de les dades a través de la construcció de tres personatges que pugen i baixen per l’escala del museu.",
