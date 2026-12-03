@@ -8,10 +8,10 @@ dos repositorios separados: los cambios, en el suyo.
 
 Tiempo: unos 30 minutos, más lo que tarden los DNS.
 
-**Estado (2026-11-17)**: traspasada el 2026-11-05 a `lasadcum-sketch/web`, en
-`lasadcum.lasadcum.workers.dev`. Queda **el dominio** (pasos 4, 6 y 8: espera el mail de Cargo).
-Sin confirmar: lo de su ordenador (paso 7; en su repo todos los commits son nuestros) y que nos
-hayan dado acceso a su Cloudflare (paso 5).
+**Estado (2026-12-03)**: traspasada el 2026-11-05 a `lasadcum-sketch/web`. Desde el 2026-12-03
+sale en **`lasadcum.com`** (y `www.`), todavía con `noindex`: falta el `url` de `data/site.json`,
+que es su primer cambio en el paso 7. Queda: su ordenador (paso 7), lo de indexar (pasos 6 y 8)
+y que nos den acceso a su Cloudflare (paso 5).
 
 ## Antes
 
@@ -59,9 +59,11 @@ hayan dado acceso a su Cloudflare (paso 5).
 
 ## 4. El dominio
 
-- [ ] *Workers* → **lasadcum** → *Settings* → *Domains & Routes* → *Add* → *Custom domain*:
+- [x] (2026-12-03) *Workers* → **lasadcum** → *Settings* → *Domains & Routes* → *Add* → *Custom domain*:
       `lasadcum.com`, y otro con `www.lasadcum.com`. Si el dominio apuntaba a Cargo, quitar antes
-      esos registros DNS.
+      esos registros DNS (lasadcum: dos `A`, 3.215.100.79 y 3.234.189.133, y `www` → `domain.cargo.site`).
+- [ ] Después, en *Domains & Routes*, `workers.dev` → *Disable* (y *Preview URLs*), para que la web
+      salga en una sola dirección. La copia del domingo no lo nota si ya está el `url` de abajo.
 - [ ] En su copia, `data/site.json` → `"url": "https://lasadcum.com"`, commit y push (lo hacen
       ellos, como en la GUIA: es su primer cambio). Desde aquí se indexa.
 
@@ -73,7 +75,7 @@ hayan dado acceso a su Cloudflare (paso 5).
 
 ## 6. Comprobar en lasadcum.com
 
-- [ ] La portada, `/trabajos/`, un proyecto, `/calendario/`, `/about/` y lo mismo en `/es/` y `/en/`.
+- [x] (2026-12-03) La portada, `/trabajos/`, un proyecto, `/calendario/`, `/about/` y lo mismo en `/es/` y `/en/`.
 - [ ] `view-source:`: `canonical` y `og:url` con `lasadcum.com`, y **sin** `noindex`.
       `/robots.txt` dice `Allow`; `/sitemap.xml`, con su dominio.
 - [ ] Compartir un proyecto por WhatsApp: sale su foto.
@@ -100,9 +102,8 @@ Con ellos delante, siguiendo [GUIA.md](GUIA.md) (punto 0):
 
 ## 8. Al acabar
 
-- [ ] **Pendiente: el dominio está en camino** (2026-11-05). Hasta entonces la web va en
-      `lasadcum.lasadcum.workers.dev` con `noindex`, y Google no ve nada. Al llegar, el paso 4 y,
-      con él, esto.
+- [x] (2026-12-03) El dominio, en su Cloudflare y en el Worker (paso 4). Hasta el `url` (paso 7),
+      `noindex` y Google no ve nada.
 - [ ] Search Console con su cuenta de Google: dar de alta `lasadcum.com` como **propiedad de
       dominio** (el TXT, en su DNS de Cloudflare) y, en *Sitemaps*, enviar
       `https://lasadcum.com/sitemap.xml`. En *Inspección de URLs*, `https://lasadcum.com/blog/` →
