@@ -295,20 +295,13 @@ ${(p.photos || []).map(fotoTag).join('\n')}
     body: [p, ...(partesDe[p.slug] || []).map(s => porSlug[s]).filter(Boolean)].map((x, i) => ficha(x, l, i ? 'h2' : 'h1')).join('\n'),
   });
 
-  // el about enlaza los proyectos que nombra, y Guillem Jiménez, su CV en otra pestaña
+  // el about enlaza a Guillem Jiménez (su CV, en otra pestaña) solo la primera vez que sale; las obras, no
   function aboutTexto(l) {
-    const nombres = proyectos.filter(p => !padreDe[p.slug]).flatMap(p => LANGS.map(x => [titulo(p, x), p.slug]))
-      .sort((a, b) => b[0].length - a[0].length);
-    const hechos = new Set(); // cada enlace, solo la primera vez que sale en la página
+    let hecho = false;
     return (about[l]?.length ? about[l] : about[DEF]).map(par => {
-      let h = esc(par);
-      for (const [name, s] of nombres) {
-        if (hechos.has(s) || !name) continue;
-        const re = new RegExp(`(?<![\\wÀ-ÿ>])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\s*\\(\\d{4}\\))?`);
-        if (re.test(h)) { h = h.replace(re, m => `<a href="${url(l, `trabajos/${s}/`)}">${m}</a>`); hechos.add(s); }
-      }
-      if (hechos.has('guillem') || !h.includes('Guillem Jiménez')) return `<p>${h}</p>`;
-      hechos.add('guillem');
+      const h = esc(par);
+      if (hecho || !h.includes('Guillem Jiménez')) return `<p>${h}</p>`;
+      hecho = true;
       return `<p>${h.replace(/Guillem Jiménez/, `<a href="${url(l, 'about/guillem/')}" target="_blank" rel="noopener">Guillem Jiménez</a>`)}</p>`;
     }).join('\n');
   }
