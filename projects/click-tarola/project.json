@@ -2,7 +2,7 @@
   "$schema": "../../schema/project.json",
   "title": "CLICK TAROLA",
   "year": 2026,
-    "kind": {
+  "kind": {
     "ca": "Dansa instalativa / laSADCUM",
     "es": "Danza instalativa / laSADCUM",
     "en": "Instalative dance / laSADCUM"
@@ -53,5 +53,9 @@
         "en": "Judit Amengual, Vera Palomino and Johann Pérez"
       }
     }
+  ],
+  "cover": "1",
+  "photos": [
+    "1"
   ]
 }
