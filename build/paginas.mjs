@@ -241,7 +241,7 @@ ${unIdioma || sinMenu ? '' : `<nav class="idioma">${idiomas}</nav>`}
 <script src="${src('js/main.js')}" defer></script>
 </body>
 </html>
-`;
+`.replace(/<a ([^>]*?)href="(https?:\/\/[^"]*)"(?![^>]*\btarget=)/g, '<a $1href="$2" target="_blank" rel="noopener"'); // lo de fuera, en otra pestaña
   }
 
   const post = (x, borrar) => pintarPost(x, { src, borrar });
