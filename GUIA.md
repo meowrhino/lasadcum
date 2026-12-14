@@ -12,6 +12,20 @@ Cuando subís un cambio, la web se actualiza sola en **1 o 2 minutos**. Si os eq
 la web **no se rompe**: se queda como estaba hasta que lo arregléis (punto 9, *Si algo sale en rojo*).
 El blog va aparte: se escribe desde la propia web (punto 8).
 
+**¿Qué queréis hacer?**
+
+| | |
+|---|---|
+| Una pieza nueva (un trabajo, con su página) | punto 4 |
+| Una fecha en el calendario | punto 5 |
+| Un enlace: en el calendario, o dentro de un texto | puntos 5 y 3 |
+| Cambiar el about, el CV de Guillem, Instagram… | punto 6 |
+| Escribir en el blog | punto 8 |
+| Algo sale en rojo | punto 9 |
+
+Una sección nueva en el menú (al lado de about, calendari, treballs…) no se hace desde aquí:
+pedídnosla.
+
 ---
 
 ## 0. Antes de empezar (solo la primera vez)
@@ -100,7 +114,10 @@ párrafos: una lista de textos, cada uno entre comillas y separados por comas:
 }
 ```
 
-Dentro de un texto, `**así**` sale en negrita y `[así](https://…)` es un enlace.
+Dentro de un texto, `**así**` sale en negrita y `[así](https://…)` es un enlace: entre
+corchetes lo que se lee, entre paréntesis a dónde lleva, la dirección entera con `https://`.
+Por ejemplo: `"Més informació [AQUÍ](https://www.cccb.org/…)."` Los enlaces a otras webs se
+abren en una pestaña nueva, solos.
 
 ---
 
@@ -167,6 +184,12 @@ los campos. El orden da igual: la web ordena por fecha y pasa sola al gris lo qu
 | `days` | cómo se escriben los días | `"25/02"`, `"24 i 25/05"`, `"05 al 28/05"` |
 | `text` | qué y dónde | `"NAVAJA / La Mutant, Valencia (Espanya)"` |
 | `link` | *(opcional)* a dónde lleva: entradas, la web del festival | `"https://…"` |
+
+**Los enlaces del calendario**: con `link`, **toda la línea** se vuelve enlace (y se abre en una
+pestaña nueva). Si el texto acaba en `- info`, `- entrades` o `- tickets`, ese trozo no sale: ya lo
+dice el enlace. Sin `link`, la línea sale sin enlace, tal cual («Info aviat» incluido). El `link`
+siempre empieza por `https://`; para llevar a una pieza vuestra, su dirección entera:
+`"https://lasadcum.com/trabajos/everafter/"`.
 
 ---
 
