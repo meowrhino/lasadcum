@@ -24,14 +24,14 @@ El blog va aparte: se escribe desde la propia web (punto 8).
 | Algo sale en rojo | punto 9 |
 
 Una sección nueva en el menú (al lado de about, calendari, treballs…) no se hace desde aquí:
-pídenosla.
+pídemela.
 
 ---
 
 ## 0. Antes de empezar (solo la primera vez)
 
-1. Hazte una cuenta en [github.com](https://github.com) y pásanos el nombre de usuario.
-2. Te pasamos **una copia de la web a tu cuenta**: desde ese momento es tuya.
+1. Hazte una cuenta en [github.com](https://github.com) y pásame el nombre de usuario.
+2. Te paso **una copia de la web a tu cuenta**: desde ese momento es tuya.
 3. Instala **Visual Studio Code**: https://code.visualstudio.com
 4. Ábrelo y trae la web: a la izquierda, el icono de las ramas (**Source Control**) →
    **Clone Repository** → **Clone from GitHub** → entra con tu cuenta → elige la web →
@@ -238,7 +238,7 @@ momento, sin esperar a nada.
 
 - **Corregir un post**: no se edita. Se borra (**esborrar**, al lado de su fecha) y se vuelve a
   publicar bien. Lo borrado deja de salir, también su foto, pero no se pierde del todo: si fue
-  sin querer, escríbenos.
+  sin querer, escríbeme.
 - **Una copia de todo el blog, cada domingo**: lo que sale en el blog se copia solo a tu
   GitHub, los textos en `data/blog.json` y las fotos en `assets/img/blog/`. No tienes que hacer
   nada. **La copia no se edita**: va de la web a GitHub, no al revés. Si cambias
@@ -247,7 +247,7 @@ momento, sin esperar a nada.
   *Actions* → «copia del blog» → *Run workflow*. Como la copia sube un cambio a GitHub, el
   domingo VS Code te dirá que hay algo nuevo: **Sync** lo baja. Si un domingo GitHub abre un
   aviso (*Issues*) «La copia del blog ha fallado», la web está bien: vuelve a lanzarla (*Run
-  workflow*) y, si vuelve a fallar, escríbenos. Cuando vuelve a ir, el aviso se cierra solo.
+  workflow*) y, si vuelve a fallar, escríbeme. Cuando vuelve a ir, el aviso se cierra solo.
 - Lo **esborrat** sale de la copia, pero no se pierde: con la sesión abierta,
   lasadcum.com/api/export descarga los textos de todo, también lo borrado (las fotos siguen en
   Cloudflare → R2 → `lasadcum-blog`).
@@ -269,7 +269,7 @@ momento, sin esperar a nada.
 - **Un nombre de carpeta mal escrito** en `data/site.json` → `lists`.
 
 Si la bolita del último cambio sale roja ✗, púlsala: el mensaje dice qué fichero y qué línea.
-La web sigue como estaba hasta que lo arregles y vuelvas a subir. Si no sale, escríbenos.
+La web sigue como estaba hasta que lo arregles y vuelvas a subir. Si no sale, escríbeme.
 
 ---
 
