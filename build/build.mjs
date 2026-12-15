@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, sta
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { crearSitio, leerJSON, validar } from './paginas.mjs';
+import { crearSitio, leerJSON, validar, nombreFoto } from './paginas.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'dist');
@@ -152,10 +152,12 @@ mkdirSync(OUT, { recursive: true });
 // assets/img/blog no: es la copia del blog (tools/copia.mjs), y la web saca esas fotos de R2
 const copiaBlog = join(ROOT, 'assets', 'img', 'blog');
 for (const dir of ['css', 'js', 'assets']) cpSync(join(ROOT, dir), join(OUT, dir), { recursive: true, filter: f => !f.startsWith(copiaBlog) });
-// las fotos de cada proyecto, en el mismo sitio que en el repo; el project.json no, que va dentro del HTML
+// las fotos de cada proyecto, en la misma carpeta que en el repo; el project.json no, que va dentro del HTML
 for (const slug of slugs) {
   const img = join(ROOT, 'projects', slug, 'img');
-  if (existsSync(img)) cpSync(img, join(OUT, 'projects', slug, 'img'), { recursive: true });
+  // cada foto con su nombre publicado (nombreFoto): 3.webp sale como navaja-lasadcum-3.webp
+  if (existsSync(img)) for (const f of readdirSync(img, { recursive: true }))
+    if (statSync(join(img, f)).isFile()) cpSync(join(img, f), join(OUT, nombreFoto(`projects/${slug}/img/${f}`, site.title)));
 }
 cpSync(join(ROOT, '_headers'), join(OUT, '_headers'));   // la caché, en Cloudflare
 mkdirSync(join(OUT, 'og'), { recursive: true });

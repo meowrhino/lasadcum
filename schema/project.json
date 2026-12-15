@@ -96,14 +96,14 @@
     "cover": {
       "type": "string",
       "pattern": "^[A-Za-z0-9_-]+$",
-      "description": "La foto de la lista de treballs (al pasar el ratón) y para compartir (WhatsApp, Instagram…), sin .webp: por su número (\"5\" es img/<carpeta>-lasadcum-5.webp) o, si no es de la galería, por su nombre (\"CURSOR\" es img/CURSOR.webp)."
+      "description": "La foto de la lista de treballs (al pasar el ratón) y para compartir (WhatsApp, Instagram…), sin .webp: por su número (\"5\" es img/5.webp) o, si no es de la galería, por su nombre (\"CURSOR\" es img/CURSOR.webp)."
     },
     "photos": {
       "type": "array",
       "items": {
         "type": "string",
         "pattern": "^[0-9]+$",
-        "description": "Una foto por su número: \"3\" es img/<carpeta>-lasadcum-3.webp."
+        "description": "Una foto por su número: \"3\" es img/3.webp."
       },
       "description": "Las fotos, en el orden en que salen: [\"1\", \"2\", \"3\"]."
     }

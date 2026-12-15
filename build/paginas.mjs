@@ -123,6 +123,13 @@ export const videoPagina = u => (u.includes('player.vimeo.com') ? 'https://vimeo
 export const youtube = u => (String(u).match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/) || [])[1];
 export const videoIncrustado = u => (youtube(u) ? 'https://www.youtube-nocookie.com/embed/' + youtube(u) : u);
 
+/** Con qué nombre se publica una foto de proyecto. En el repo van por número, que es lo fácil
+    para el cliente (projects/navaja/img/3.webp); en la web, con la carpeta y la marca delante
+    (navaja-lasadcum-3.webp), que es lo que lee Google Imágenes junto al alt. Lo demás, igual.
+    La usan las plantillas (src) y build.mjs al copiar las fotos a dist/. */
+export const nombreFoto = (rel, titulo) => rel.replace(/^projects\/([^/]+)\/img\/(\d+)\.webp$/,
+  (_, slug, n) => `projects/${slug}/img/${slug}-${String(titulo).toLowerCase().replace(/[^a-z0-9]+/g, '')}-${n}.webp`);
+
 export function crearSitio({ site, about, agenda, guillem, blog = [], proyectos, base = '', origen = '',
                              indexar: INDEXAR = false, existe = () => false, medidas = () => null,
                              peso = () => null, og = () => null, hoy = new Date().toISOString().slice(0, 10),
@@ -154,7 +161,10 @@ export function crearSitio({ site, about, agenda, guillem, blog = [], proyectos,
   /** La dirección pública, para canonical, hreflang, og y sitemap. */
   const publica = p => origen + raiz(p);
   const abs = (l, path = '') => publica(ruta(l, path));
-  const src = f => raiz('/' + f);
+  /** El nombre con que se publica un fichero: las fotos de proyecto, con la carpeta y la
+      marca delante (nombreFoto). La vista previa lee el repo tal cual, sin renombrar. */
+  const pub = f => (preview ? f : nombreFoto(f, site.title));
+  const src = f => raiz('/' + pub(f));
 
   /** Un texto en un idioma, o en el de la web si falta (o en el que haya). */
   const t = (v, l) => (v == null ? '' : typeof v === 'object' && !Array.isArray(v) ? (v[l] ?? v[DEF] ?? Object.values(v)[0]) : v);
@@ -168,12 +178,11 @@ export function crearSitio({ site, about, agenda, guillem, blog = [], proyectos,
   // el navicon: el 🫵 de Noto Emoji (Google, Apache 2.0) en PNG. Como emoji escrito en un SVG lo
   // dibujaba cada sistema, y los de antes de 2021 no lo tienen: salía una caja con «1FAF5»
   const navicon = src('assets/navicon.png');
-  /* Una foto de proyecto: "3" es projects/<carpeta>/img/<carpeta>-lasadcum-3.webp, para que el
-     nombre del archivo ya diga de quién es y qué obra (Google Imágenes lo lee). Con nombre
-     ("CURSOR"), tal cual: img/CURSOR.webp. */
-  const foto = (slug, n) => `projects/${slug}/img/${/^\d+$/.test(n) ? `${slug}-lasadcum-${n}` : n}.webp`;
+  /** Una foto de proyecto en el repo: "3" es projects/<carpeta>/img/3.webp. */
+  const foto = (slug, n) => `projects/${slug}/img/${n}.webp`;
+  /** Las fotos de la página de un proyecto (con sus partes), con su nombre publicado: para el sitemap. */
   const fotosDe = p => [...new Set([p, ...(partesDe[p.slug] || []).map(s => porSlug[s]).filter(Boolean)]
-    .flatMap(x => (x.photos || []).map(n => foto(x.slug, n))))];
+    .flatMap(x => (x.photos || []).map(n => pub(foto(x.slug, n)))))];
   const titulo = (p, l) => t(p.title, l);
 
   /** La foto para compartir: la portada del proyecto, o la del primero de la
@@ -227,7 +236,7 @@ ${unIdioma ? '' : LANGS.map(x => `<link rel="alternate" hreflang="${x}" href="${
 ${canonical ? `<meta property="og:url" content="${abs(l, path)}">` : ''}
 <meta property="og:site_name" content="${esc(site.title)}">
 <meta property="og:locale" content="${l === 'ca' ? 'ca_ES' : l === 'es' ? 'es_ES' : 'en_GB'}">
-${img ? `<meta property="og:image" content="${publica('/' + img)}">` : ''}${dim ? `\n<meta property="og:image:width" content="${dim.w}">\n<meta property="og:image:height" content="${dim.h}">` : ''}
+${img ? `<meta property="og:image" content="${publica('/' + pub(img))}">` : ''}${dim ? `\n<meta property="og:image:width" content="${dim.w}">\n<meta property="og:image:height" content="${dim.h}">` : ''}
 <meta name="twitter:card" content="${img ? 'summary_large_image' : 'summary'}">
 <link rel="icon" type="image/png" href="${navicon}">
 <link rel="apple-touch-icon" href="${navicon}">
@@ -454,10 +463,7 @@ ${nl ? `<li><span class="y">newsletter</span><span class="t"><form action="${esc
       if (textos.length && faltan.length) aviso(quien, `el texto no está en ${faltan.join(', ')}: ahí sale en ${textos.includes(DEF) ? DEF : textos[0]}`);
       for (const n of [...new Set([...(p.photos || []), ...(p.cover ? [p.cover] : [])])]) {
         const f = foto(p.slug, n);
-        const suelta = `projects/${p.slug}/img/${n}.webp`;
-        if (!existe(f)) aviso(quien, f !== suelta && existe(suelta)
-          ? `"${n}": en img/ se llama ${n}.webp y tiene que llamarse ${f.split('/').pop()} (la carpeta, -lasadcum- y el número)`
-          : `"${n}": no hay ningún ${f.split('/').pop()} en projects/${p.slug}/img/`, true);
+        if (!existe(f)) aviso(quien, `"${n}": no hay ningún ${n}.webp en projects/${p.slug}/img/`, true);
         else if ((peso(f) || 0) > 1048576) aviso(quien, `${f} pesa ${(peso(f) / 1048576).toFixed(1)} MB: pásala por imgToWeb (85 %)`);
       }
       // una portada con nombre ("CURSOR") es a propósito fuera de la galería; con número, seguramente se ha olvidado
