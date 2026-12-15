@@ -9,9 +9,9 @@ dos repositorios separados: los cambios, en el suyo.
 Tiempo: unos 30 minutos, más lo que tarden los DNS.
 
 **Estado (2026-12-03)**: traspasada el 2026-11-05 a `lasadcum-sketch/web`. Desde el 2026-12-03
-sale en **`lasadcum.com`** (y `www.`), todavía con `noindex`: falta el `url` de `data/site.json`,
-que es su primer cambio en el paso 7. Queda: su ordenador (paso 7), lo de indexar (pasos 6 y 8)
-y que nos den acceso a su Cloudflare (paso 5).
+sale en **`lasadcum.com`** (y `www.`). El 2026-12-15 pusimos el `url` en su `data/site.json`
+(`544e8e9`): ya se indexa. Queda: su ordenador (paso 7), Search Console (paso 8) y que nos den
+acceso a su Cloudflare (paso 5).
 
 ## Antes
 

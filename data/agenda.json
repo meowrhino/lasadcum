@@ -82,10 +82,11 @@
     "date": "2027-03-19",
     "days": "19/03",
     "text": {
-      "ca": "EVERAFTER / Olot (Espanya) Info aviat",
-      "es": "EVERAFTER / Olot (España) Info pronto",
-      "en": "EVERAFTER / Olot (Spain) Info Soon"
-    }
+      "ca": "EVERAFTER / Teatre Principal d'Olot (Espanya) - entrades",
+      "es": "EVERAFTER / Teatre Principal d'Olot (España) - entradas",
+      "en": "EVERAFTER / Teatre Principal d'Olot (Spain) - tickets"
+    },
+    "link": "https://www.olotcultura.cat/agenda/acte/everafter/"
   },
   {
     "date": "2026-09-24",

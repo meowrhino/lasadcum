@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/site.json",
   "title": "laSADCUM",
-  "url": null,
+  "url": "https://lasadcum.com",
   "lang": "ca",
   "langs": [
     "ca",

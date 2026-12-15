@@ -60,7 +60,7 @@ data/
 projects/
   navaja/
     project.json     ← el texto, los créditos, los vídeos…
-    img/1.webp       ← las fotos, por número: 1.webp, 2.webp, 3.webp…
+    img/navaja-lasadcum-1.webp   ← las fotos: la carpeta, -lasadcum- y el número
   everafter/
   …
 ```
@@ -125,9 +125,13 @@ abren en una pestaña nueva, solos.
 
 1. **Copia la carpeta de un trabajo parecido** dentro de `projects/` (clic derecho → *Copy* y
    *Paste*) y ponle el nombre nuevo: `projects/nombre-del-trabajo/`.
-2. **Las fotos**: pásalas por imgToWeb, que las llama `1.webp`, `2.webp`… y mételas en su
-   `img/` (borra las de la carpeta que has copiado). Arrastrarlas a la columna de la
-   izquierda de VS Code ya vale.
+2. **Las fotos**: pásalas por imgToWeb, que las llama `1.webp`, `2.webp`… Luego, en el
+   Finder, selecciónalas todas → clic derecho → *Renombrar…* → *Añadir texto*, escribe
+   `nombre-del-trabajo-lasadcum-` y elige *antes del nombre*. Quedan
+   `nombre-del-trabajo-lasadcum-1.webp`, `-2.webp`… Es lo que lee Google Imágenes, como en
+   Cargo. Mételas en su `img/` (borra las de la carpeta que has copiado): arrastrarlas a la
+   columna de la izquierda de VS Code ya vale. En `project.json` siguen yendo por número
+   (`"photos": ["1", "2"]`).
 3. **El `project.json`**: cambia los campos (la tabla, abajo).
 4. **Que salga en la web**: en `data/site.json` → `lists`, añade el nombre de la carpeta a la
    lista que toque, en el sitio en que tiene que salir:
@@ -265,7 +269,8 @@ momento, sin esperar a nada.
 - **Una coma de más** al final de una lista o de un bloque: `["1", "2",]` → `["1", "2"]`.
 - **Una coma de menos** entre dos bloques: `} {` → `}, {`.
 - **Unas comillas sin cerrar**: `"title": "NAVAJA` → `"title": "NAVAJA"`.
-- **Una foto que no está**: en `photos` pone `"7"` pero en `img/` no hay `7.webp`.
+- **Una foto que no está**: en `photos` pone `"7"` pero en `img/` no hay `navaja-lasadcum-7.webp`.
+- **Una foto sin renombrar**: en `img/` hay un `7.webp` suelto. Ponle delante la carpeta y `-lasadcum-`.
 - **Un nombre de carpeta mal escrito** en `data/site.json` → `lists`.
 
 Si la bolita del último cambio sale roja ✗, púlsala: el mensaje dice qué fichero y qué línea.

@@ -168,10 +168,13 @@ for (const r of rutas) {
   writeFileSync(file, r.pintar());
 }
 
-/* sitemap + robots, del mismo JSON */
+/* sitemap + robots, del mismo JSON. Cada página de proyecto lleva sus fotos
+   (<image:image>), para que Google Imágenes las encuentre todas. */
 writeFileSync(join(OUT, 'sitemap.xml'),
-  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-  + rutas.filter(r => !r.oculto).map(r => `  <url><loc>${sitio.publica(r.ruta)}</loc></url>`).join('\n')
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+  + rutas.filter(r => !r.oculto).map(r => `  <url><loc>${sitio.publica(r.ruta)}</loc>`
+    + (r.fotos || []).map(f => `<image:image><image:loc>${sitio.publica('/' + f)}</image:loc></image:image>`).join('')
+    + '</url>').join('\n')
   + '\n</urlset>\n');
 // en github.io, o sin dominio en site.json, la web es de prueba: no se indexa
 writeFileSync(join(OUT, 'robots.txt'), indexar

@@ -168,7 +168,12 @@ export function crearSitio({ site, about, agenda, guillem, blog = [], proyectos,
   // el navicon: el 🫵 de Noto Emoji (Google, Apache 2.0) en PNG. Como emoji escrito en un SVG lo
   // dibujaba cada sistema, y los de antes de 2021 no lo tienen: salía una caja con «1FAF5»
   const navicon = src('assets/navicon.png');
-  const foto = (slug, n) => `projects/${slug}/img/${n}.webp`;
+  /* Una foto de proyecto: "3" es projects/<carpeta>/img/<carpeta>-lasadcum-3.webp, para que el
+     nombre del archivo ya diga de quién es y qué obra (Google Imágenes lo lee). Con nombre
+     ("CURSOR"), tal cual: img/CURSOR.webp. */
+  const foto = (slug, n) => `projects/${slug}/img/${/^\d+$/.test(n) ? `${slug}-lasadcum-${n}` : n}.webp`;
+  const fotosDe = p => [...new Set([p, ...(partesDe[p.slug] || []).map(s => porSlug[s]).filter(Boolean)]
+    .flatMap(x => (x.photos || []).map(n => foto(x.slug, n))))];
   const titulo = (p, l) => t(p.title, l);
 
   /** La foto para compartir: la portada del proyecto, o la del primero de la
@@ -255,7 +260,7 @@ ${unIdioma || sinMenu ? '' : `<nav class="idioma">${idiomas}</nav>`}
     const videos = p.videos || [];
     const fotoTag = (n, i) => {
       const f = foto(p.slug, n), m = medidas(f);
-      return `<img src="${src(f)}" alt="${i ? '' : esc(name)}"${m ? ` width="${m.w}" height="${m.h}"` : ''}${h === 'h2' || i > 0 ? ' loading="lazy"' : ''}>`;
+      return `<img src="${src(f)}" alt="${esc(`'${name}' ${site.title} (${p.year})`)}"${m ? ` width="${m.w}" height="${m.h}"` : ''}${h === 'h2' || i > 0 ? ' loading="lazy"' : ''}>`;
     };
     return `<article class="cols${h === 'h2' ? ' parte' : ''}">
 <div class="texto">
@@ -405,7 +410,7 @@ ${nl ? `<li><span class="y">newsletter</span><span class="t"><form action="${esc
       r.push({ ruta: ruta(l, 'trabajos/'), pintar: () => trabajos(l) });
       for (const e of conPagina) {
         const p = porSlug[e.slug];
-        r.push({ ruta: ruta(l, `trabajos/${p.slug}/`), oculto: !e.visible, pintar: () => proyecto(p, l) });
+        r.push({ ruta: ruta(l, `trabajos/${p.slug}/`), oculto: !e.visible, fotos: fotosDe(p), pintar: () => proyecto(p, l) });
       }
       r.push({ ruta: ruta(l, 'about/'), pintar: () => aboutPag(l) });
       r.push({ ruta: ruta(l, 'about/guillem/'), pintar: () => guillemPag(l) });
@@ -449,7 +454,10 @@ ${nl ? `<li><span class="y">newsletter</span><span class="t"><form action="${esc
       if (textos.length && faltan.length) aviso(quien, `el texto no está en ${faltan.join(', ')}: ahí sale en ${textos.includes(DEF) ? DEF : textos[0]}`);
       for (const n of [...new Set([...(p.photos || []), ...(p.cover ? [p.cover] : [])])]) {
         const f = foto(p.slug, n);
-        if (!existe(f)) aviso(quien, `"${n}": no hay ningún ${n}.webp en projects/${p.slug}/img/`, true);
+        const suelta = `projects/${p.slug}/img/${n}.webp`;
+        if (!existe(f)) aviso(quien, f !== suelta && existe(suelta)
+          ? `"${n}": en img/ se llama ${n}.webp y tiene que llamarse ${f.split('/').pop()} (la carpeta, -lasadcum- y el número)`
+          : `"${n}": no hay ningún ${f.split('/').pop()} en projects/${p.slug}/img/`, true);
         else if ((peso(f) || 0) > 1048576) aviso(quien, `${f} pesa ${(peso(f) / 1048576).toFixed(1)} MB: pásala por imgToWeb (85 %)`);
       }
       // una portada con nombre ("CURSOR") es a propósito fuera de la galería; con número, seguramente se ha olvidado

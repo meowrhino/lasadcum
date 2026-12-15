@@ -10,7 +10,7 @@ tamaño, listas de fecha + enlace y la marca partida en colores (billwurtz.com).
   el menú, las redes, la newsletter), `about.json`, `agenda.json`, `guillem.json` (su bio y su CV, en
   `about/guillem/`) y `blog-ejemplo.json` (los posts que se ven donde no hay Worker: la vista
   previa y la copia de github.io).
-- `projects/<carpeta>/project.json` + `img/1.webp…`; `schema/`, un esquema por fichero (`blog.json`
+- `projects/<carpeta>/project.json` + `img/<carpeta>-lasadcum-1.webp…`; `schema/`, un esquema por fichero (`blog.json`
   es la copia del blog, `blog-ejemplo.json` los de ejemplo).
 - `assets/navicon.png`: el 🫵 de [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Google,
   Apache 2.0), en PNG de 180 px: como emoji en texto, los sistemas de antes de 2021 no lo tienen.
